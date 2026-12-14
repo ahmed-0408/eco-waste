@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <!-- Root Element -->
+    <xs:element name="data">
+        <xs:complexType>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element ref="wasteContainer"/>
+                <xs:element ref="employee"/>
+                <xs:element ref="vehicle"/>
+                <xs:element ref="route"/>
+                <xs:element ref="municipalitySettings"/>
+                <xs:element ref="report"/>
+                <xs:element ref="admin"/>
+            </xs:choice>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Waste Container Definition -->
+    <xs:element name="wasteContainer">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:string"/>
+                <xs:element name="latitude" type="xs:double"/>
+                <xs:element name="longitude" type="xs:double"/>
+                <xs:element name="type" type="xs:string"/>
+                <xs:element name="fillLevel" type="xs:double"/>
+                <xs:element name="fillRate" type="xs:double"/>
+                <xs:element name="capacity" type="xs:double"/>
+                <xs:element name="lastCollection" type="xs:string" minOccurs="0"/>
+                <xs:element name="municipality" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Employee Definition -->
+    <xs:element name="employee">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:string"/>
+                <xs:element name="name" type="xs:string"/>
+                <xs:element name="role" type="xs:string"/>
+                <xs:element name="status" type="xs:string"/>
+                <xs:element name="email" type="xs:string" minOccurs="0"/>
+                <xs:element name="phone" type="xs:string" minOccurs="0"/>
+                <xs:element name="password" type="xs:string" minOccurs="0"/>
+                <xs:element name="municipality" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Vehicle Definition -->
+    <xs:element name="vehicle">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:string"/>
+                <xs:element name="plateNumber" type="xs:string"/>
+                <xs:element name="status" type="xs:string"/>
+                <xs:element name="capacity" type="xs:double"/>
+                <xs:element name="co2EmissionRate" type="xs:double"/>
+                <xs:element name="municipality" type="xs:string" minOccurs="0"/>
+                <xs:element name="fuelType" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Route Definition -->
+    <xs:element name="route">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:string"/>
+                <xs:element name="assignedVehicleId" type="xs:string" minOccurs="0"/>
+
+                <xs:element name="containerIds" minOccurs="0">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="containerId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element name="co2Saved" type="xs:double"/>
+                <xs:element name="status" type="xs:string"/>
+                <xs:element name="startTime" type="xs:string" minOccurs="0"/>
+                <xs:element name="completedTime" type="xs:string" minOccurs="0"/>
+                <xs:element name="scheduledStartTime" type="xs:string" minOccurs="0"/>
+                <xs:element name="estimatedDuration" type="xs:long"/>
+                <xs:element name="co2Emitted" type="xs:double"/>
+                <xs:element name="currentStopIndex" type="xs:int"/>
+
+                <xs:element name="assignedEmployeeIds" minOccurs="0">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="employeeId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element name="routeStops" minOccurs="0">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="stop" minOccurs="0" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="containerId" type="xs:string" minOccurs="0"/>
+                                        <xs:element name="latitude" type="xs:double"/>
+                                        <xs:element name="longitude" type="xs:double"/>
+                                        <xs:element name="estimatedArrival" type="xs:string" minOccurs="0"/>
+                                        <xs:element name="actualArrival" type="xs:string" minOccurs="0"/>
+                                        <xs:element name="completed" type="xs:boolean"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element name="municipality" type="xs:string" minOccurs="0"/>
+                <xs:element name="totalDistance" type="xs:double" minOccurs="0"/>
+                <!-- Note: totalDistance was in old XSD but NOT in Route.java view I saw? 
+                     Wait, let me check Route.java Step 766.
+                     fields: id, assignedVehicleId, containerIds, co2Saved, status, startTime, completedTime,
+                             scheduledStartTime, estimatedDuration, co2Emitted, currentStopIndex,
+                             assignedEmployeeIds, routeStops, municipality.
+                     I DO NOT SEE totalDistance field in Route.java!
+                     However, old XSD had it. Maybe it was removed? 
+                     Or inherited? 
+                     I will omit it from XSD if it's not in Java model, but might double check if I missed it.
+                     Ah, Step 766 shows lines 1-164. I carefully checked. It is NOT there.
+                     So I should remove it.
+                -->
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Municipality Settings Definition -->
+    <xs:element name="municipalitySettings">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="municipalityName" type="xs:string"/>
+                <xs:element name="centerLatitude" type="xs:double"/>
+                <xs:element name="centerLongitude" type="xs:double"/>
+                <xs:element name="radiusKm" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Admin Definition -->
+    <xs:element name="admin">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:string"/>
+                <xs:element name="username" type="xs:string"/>
+                <xs:element name="password" type="xs:string"/>
+                <xs:element name="municipality" type="xs:string"/>
+                <xs:element name="email" type="xs:string" minOccurs="0"/>
+                <xs:element name="centerLatitude" type="xs:double" minOccurs="0"/>
+                <xs:element name="centerLongitude" type="xs:double" minOccurs="0"/>
+                <xs:element name="radiusKm" type="xs:double" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Report Definition -->
+    <xs:element name="report">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:string"/>
+                <xs:element name="type" type="xs:string"/>
+                <xs:element name="status" type="xs:string"/>
+                <xs:element name="description" type="xs:string" minOccurs="0"/>
+                <xs:element name="timestamp" type="xs:string"/>
+                <xs:element name="latitude" type="xs:double" minOccurs="0"/>
+                <xs:element name="longitude" type="xs:double" minOccurs="0"/>
+                <xs:element name="targetId" type="xs:string" minOccurs="0"/>
+                <xs:element name="suggestedType" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

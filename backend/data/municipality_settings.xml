@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:municipalitySettings xmlns:ns2="http://ecowaste.manager/schema">
+    <centerLatitude>36.8065</centerLatitude>
+    <centerLongitude>10.1815</centerLongitude>
+    <radiusKm>8.62691838692737</radiusKm>
+</ns2:municipalitySettings>

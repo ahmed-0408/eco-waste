@@ -1,0 +1,449 @@
+@startuml ecowaste_class_diagram_complet
+title Diagramme de Classes Complet\nEcoWaste Manager - Système de Gestion des Déchets
+
+' Configuration
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 10
+skinparam classFontSize 11
+skinparam groupInheritance 2
+
+' Couleurs par type
+skinparam class {
+  BackgroundColor<<entity>> #E8F5E9
+  BorderColor<<entity>> #2E7D32
+  BackgroundColor<<service>> #FFF3E0
+  BorderColor<<service>> #F57C00
+  BackgroundColor<<controller>> #E3F2FD
+  BorderColor<<controller>> #1976D2
+  BackgroundColor<<repository>> #F3E5F5
+  BorderColor<<repository>> #7B1FA2
+  BackgroundColor<<enum>> #FFECB3
+  BorderColor<<enum>> #FFA000
+  BackgroundColor<<config>> #ECEFF1
+  BorderColor<<config>> #546E7A
+}
+
+' ==========================================
+' ENUMERATIONS
+' ==========================================
+
+enum WasteType <<enum>> {
+  ORGANIC
+  PLASTIC
+  GLASS
+  GENERAL
+}
+
+enum VehicleStatus <<enum>> {
+  AVAILABLE
+  ON_ROUTE
+  MAINTENANCE
+}
+
+' ==========================================
+' CLASSES ENTITE (MODEL)
+' ==========================================
+
+class WasteContainer <<entity>> {
+  - id : String
+  - latitude : double
+  - longitude : double
+  - type : WasteType
+  - fillLevel : double
+  - fillRate : double = 50.0
+  - capacity : double = 1100.0
+  - lastCollection : String
+  - municipality : String
+  __
+  + getId() : String
+  + getLatitude() : double
+  + getLongitude() : double
+  + getType() : WasteType
+  + getFillLevel() : double
+  + getCapacity() : double
+  + getMunicipality() : String
+}
+
+class Vehicle <<entity>> {
+  - id : String
+  - plateNumber : String
+  - status : VehicleStatus
+  - capacity : double
+  - co2EmissionRate : double = 2.5
+  - municipality : String
+  __
+  + getId() : String
+  + getPlateNumber() : String
+  + getStatus() : VehicleStatus
+  + getCapacity() : double
+  + getMunicipality() : String
+}
+
+class Employee <<entity>> {
+  - id : String
+  - name : String
+  - role : String
+  - status : String
+  - email : String
+  - phone : String
+  - password : String
+  - municipality : String
+  __
+  + getId() : String
+  + getName() : String
+  + getRole() : String
+  + getStatus() : String
+  + getMunicipality() : String
+}
+
+class Route <<entity>> {
+  - id : String
+  - assignedVehicleId : String
+  - containerIds : List<String>
+  - assignedEmployeeIds : List<String>
+  - co2Saved : double
+  - status : String
+  - startTime : String
+  - estimatedDuration : long
+  - routeStops : List<RouteStop>
+  - municipality : String
+  __
+  + getId() : String
+  + getAssignedVehicleId() : String
+  + getContainerIds() : List<String>
+  + getAssignedEmployeeIds() : List<String>
+  + getCo2Saved() : double
+  + getStatus() : String
+  + getRouteStops() : List<RouteStop>
+}
+
+class RouteStop <<entity>> {
+  - containerId : String
+  - latitude : double
+  - longitude : double
+  - estimatedArrival : String
+  - completed : boolean
+  __
+  + getContainerId() : String
+  + getLatitude() : double
+  + getLongitude() : double
+  + isCompleted() : boolean
+}
+
+class Report <<entity>> {
+  - id : String
+  - type : String
+  - status : String
+  - description : String
+  - timestamp : String
+  - latitude : Double
+  - longitude : Double
+  - targetId : String
+  - municipality : String
+  __
+  + getId() : String
+  + getType() : String
+  + getStatus() : String
+  + getDescription() : String
+}
+
+class MunicipalitySettings <<entity>> {
+  - centerLatitude : double
+  - centerLongitude : double
+  - radiusKm : double
+  __
+  + getCenterLatitude() : double
+  + getCenterLongitude() : double
+  + getRadiusKm() : double
+}
+
+' ==========================================
+' INTERFACES REPOSITORY
+' ==========================================
+
+interface XmlRepository<T> <<repository>> {
+  + findAll() : List<T>
+  + findById(id) : Optional<T>
+  + save(entity) : T
+  + deleteById(id) : void
+  + deleteAll() : void
+  + saveAll(items) : void
+}
+
+abstract class JAXBRepositoryImpl<T> <<repository>> {
+  - file : File
+  - context : JAXBContext
+  __
+  + findAll() : List<T>
+  + findById(id) : Optional<T>
+  + save(entity) : T
+  + deleteById(id) : void
+  + saveAll(items) : void
+}
+
+class WasteContainerRepository <<repository>> {
+}
+
+class VehicleRepository <<repository>> {
+}
+
+class EmployeeRepository <<repository>> {
+}
+
+class RouteRepository <<repository>> {
+}
+
+class ReportRepository <<repository>> {
+}
+
+class MunicipalitySettingsRepository <<repository>> {
+}
+
+' ==========================================
+' CLASSES SERVICE
+' ==========================================
+
+class OptimizationService <<service>> {
+  __
+  + createOptimizedRoute(vehicleId) : Route
+  + createManualRoute(vehicleId, containerIds, employeeIds) : Route
+  + resetSimulation() : void
+  + calculateDistance(lat1, lon1, lat2, lon2) : double
+}
+
+class SimulationService <<service>> {
+  - currentSimulatedTime : LocalDateTime
+  - isRunning : boolean
+  - speedMultiplier : double
+  __
+  + start() : void
+  + stop() : void
+  + reset() : void
+  + tick() : void
+  + setSpeed(speed) : void
+  + getCurrentTime() : LocalDateTime
+  + startRoute(routeId) : void
+}
+
+class RouteRecommendationService <<service>> {
+  __
+  + generateRecommendations() : List<Route>
+  - selectContainersForRoute(containers, vehicle) : List
+  - createRoute(vehicle, containers, employeeIds) : Route
+  - calculateDistance(lat1, lon1, lat2, lon2) : double
+}
+
+class StatisticsService <<service>> {
+  __
+  + getTotalCo2Saved() : double
+  + getTotalRoutes() : long
+}
+
+class MunicipalityService <<service>> {
+  __
+  + isLocationValid(lat, lon) : boolean
+  + getSettings() : MunicipalitySettings
+  + updateSettings(settings) : MunicipalitySettings
+}
+
+' ==========================================
+' CLASSES CONTROLLER
+' ==========================================
+
+class ContainerController <<controller>> {
+  __
+  + getAll(municipality) : List<WasteContainer>
+  + getById(id) : ResponseEntity
+  + create(container) : ResponseEntity
+  + updateContainer(id, container) : ResponseEntity
+  + delete(id) : ResponseEntity
+  + collect(id) : ResponseEntity
+}
+
+class VehicleController <<controller>> {
+  __
+  + getAll(municipality) : List<Vehicle>
+  + getById(id) : ResponseEntity
+  + create(vehicle) : Vehicle
+  + update(id, vehicle) : ResponseEntity
+  + delete(id) : ResponseEntity
+}
+
+class EmployeeController <<controller>> {
+  __
+  + getAll(municipality) : List<Employee>
+  + getById(id) : ResponseEntity
+  + create(employee) : Employee
+  + update(id, employee) : ResponseEntity
+  + delete(id) : ResponseEntity
+}
+
+class RouteController <<controller>> {
+  __
+  + getAll(municipality) : List<Route>
+  + createRoute(route) : ResponseEntity
+  + createOptimizedRoute(vehicleId) : ResponseEntity
+  + createManualRoute(payload) : ResponseEntity
+  + getStats() : Map
+  + recommendRoutes() : ResponseEntity
+}
+
+class SimulationController <<controller>> {
+  __
+  + start() : void
+  + stop() : void
+  + reset() : void
+  + tick() : Map
+  + setSpeed(speed) : void
+  + getStatus() : Map
+  + startRoute(id) : void
+}
+
+class ReportController <<controller>> {
+  __
+  + getAll(municipality) : List<Report>
+  + create(report) : Report
+  + updateStatus(id, status) : ResponseEntity
+  + delete(id) : ResponseEntity
+}
+
+class MunicipalityController <<controller>> {
+  __
+  + getSettings() : MunicipalitySettings
+  + updateSettings(settings) : MunicipalitySettings
+}
+
+class ImportExportController <<controller>> {
+  __
+  + exportContainers() : ResponseEntity
+  + importContainers(file) : ResponseEntity
+  + exportVehicles() : ResponseEntity
+  + exportEmployees() : ResponseEntity
+  + exportRoutes() : ResponseEntity
+}
+
+' ==========================================
+' CLASSES CONFIG
+' ==========================================
+
+class WebConfig <<config>> {
+  + addCorsMappings(registry) : void
+}
+
+class DataInitializer <<config>> {
+  + initialize() : void
+}
+
+' ==========================================
+' RELATIONS ENTITÉS - Type/Status
+' ==========================================
+
+WasteContainer --> WasteType : type
+Vehicle --> VehicleStatus : status
+
+' ==========================================
+' RELATIONS ENTITÉS - Associations Métier
+' ==========================================
+
+Route "1" *-- "*" RouteStop : contient
+Route "*" --> "1" Vehicle : assigné à
+Route "*" --> "*" Employee : assigné à
+Route "*" --> "*" WasteContainer : collecte
+RouteStop "*" --> "1" WasteContainer : référence
+Report "*" --> "0..1" WasteContainer : cible
+
+' ==========================================
+' RELATIONS Repository - Héritage
+' ==========================================
+
+XmlRepository <|.. JAXBRepositoryImpl
+JAXBRepositoryImpl <|-- WasteContainerRepository
+JAXBRepositoryImpl <|-- VehicleRepository
+JAXBRepositoryImpl <|-- EmployeeRepository
+JAXBRepositoryImpl <|-- RouteRepository
+JAXBRepositoryImpl <|-- ReportRepository
+JAXBRepositoryImpl <|-- MunicipalitySettingsRepository
+
+' ==========================================
+' RELATIONS Repository - Gère entité
+' ==========================================
+
+WasteContainerRepository ..> WasteContainer : gère
+VehicleRepository ..> Vehicle : gère
+EmployeeRepository ..> Employee : gère
+RouteRepository ..> Route : gère
+ReportRepository ..> Report : gère
+MunicipalitySettingsRepository ..> MunicipalitySettings : gère
+
+' ==========================================
+' RELATIONS Controller -> Repository
+' ==========================================
+
+ContainerController --> WasteContainerRepository
+VehicleController --> VehicleRepository
+EmployeeController --> EmployeeRepository
+RouteController --> RouteRepository
+ReportController --> ReportRepository
+MunicipalityController --> MunicipalityService
+ImportExportController --> WasteContainerRepository
+ImportExportController --> VehicleRepository
+ImportExportController --> EmployeeRepository
+ImportExportController --> RouteRepository
+ImportExportController --> ReportRepository
+
+' ==========================================
+' RELATIONS Controller -> Service
+' ==========================================
+
+ContainerController --> MunicipalityService
+RouteController --> OptimizationService
+RouteController --> StatisticsService
+RouteController --> RouteRecommendationService
+SimulationController --> SimulationService
+
+' ==========================================
+' RELATIONS Service -> Repository
+' ==========================================
+
+OptimizationService --> WasteContainerRepository
+OptimizationService --> VehicleRepository
+OptimizationService --> RouteRepository
+
+SimulationService --> RouteRepository
+SimulationService --> WasteContainerRepository
+SimulationService --> VehicleRepository
+SimulationService --> EmployeeRepository
+
+RouteRecommendationService --> WasteContainerRepository
+RouteRecommendationService --> VehicleRepository
+RouteRecommendationService --> EmployeeRepository
+RouteRecommendationService --> RouteRepository
+RouteRecommendationService --> SimulationService
+
+StatisticsService --> RouteRepository
+
+MunicipalityService --> MunicipalitySettingsRepository
+
+' ==========================================
+' RELATIONS Config -> Repository
+' ==========================================
+
+DataInitializer --> WasteContainerRepository
+DataInitializer --> VehicleRepository
+DataInitializer --> EmployeeRepository
+
+' ==========================================
+' LÉGENDE
+' ==========================================
+
+legend bottom
+  |= Stéréotype |= Couleur |= Description |
+  | <<entity>> | <#E8F5E9> | Modèles de données (JAXB/XML) |
+  | <<enum>> | <#FFECB3> | Énumérations |
+  | <<repository>> | <#F3E5F5> | Accès aux données XML |
+  | <<service>> | <#FFF3E0> | Logique métier |
+  | <<controller>> | <#E3F2FD> | Endpoints REST API |
+  | <<config>> | <#ECEFF1> | Configuration Spring Boot |
+end legend
+
+@enduml

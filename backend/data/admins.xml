@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:data xmlns:ns2="http://ecowaste.manager/schema">
+    <admin>
+        <id>admin-tunis</id>
+        <username>Tunis</username>
+        <password>admin</password>
+        <municipality>Tunis</municipality>
+        <centerLatitude>36.8065</centerLatitude>
+        <centerLongitude>10.1815</centerLongitude>
+        <radiusKm>10.0</radiusKm>
+    </admin>
+    <admin>
+        <id>admin-sfax</id>
+        <username>Sfax</username>
+        <password>admin</password>
+        <municipality>Sfax</municipality>
+        <centerLatitude>34.7406</centerLatitude>
+        <centerLongitude>10.7603</centerLongitude>
+        <radiusKm>10.0</radiusKm>
+    </admin>
+    <admin>
+        <id>admin-gabes</id>
+        <username>gabes</username>
+        <password>admin</password>
+        <municipality>Gabes</municipality>
+        <centerLatitude>33.8815</centerLatitude>
+        <centerLongitude>10.0982</centerLongitude>
+        <radiusKm>10.0</radiusKm>
+    </admin>
+</ns2:data>

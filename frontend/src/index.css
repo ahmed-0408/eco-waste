@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* Configure dark mode variant - required for Tailwind v4 */
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Inter', sans-serif;
+    --color-eco-50: #ecfdf5;
+    --color-eco-100: #d1fae5;
+    --color-eco-200: #a7f3d0;
+    --color-eco-300: #6ee7b7;
+    --color-eco-400: #34d399;
+    --color-eco-500: #10b981;
+    --color-eco-600: #059669;
+    --color-eco-700: #047857;
+    --color-eco-800: #065f46;
+    --color-eco-900: #064e3b;
+    --color-eco-950: #022c22;
+    --color-teal-500: #14b8a6;
+    --color-teal-600: #0d9488;
+    --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    --shadow-glass-hover: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+@layer base {
+    body {
+        font-family: var(--font-sans);
+        @apply text-gray-800 dark:text-zinc-100 antialiased transition-colors duration-300;
+        background: radial-gradient(circle at top left, #e0f2fe, transparent 40%),
+            radial-gradient(circle at bottom right, #f0fdf4, transparent 40%),
+            #f8fafc;
+        background-attachment: fixed;
+    }
+
+    .dark body {
+        background: radial-gradient(circle at top left, #18181b, transparent 40%),
+            radial-gradient(circle at bottom right, #18181b, transparent 40%),
+            #09090b;
+        /* zinc-950 */
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-gray-300 dark:bg-zinc-700 rounded-full hover:bg-gray-400 dark:hover:bg-zinc-600 transition-colors;
+    }
+}
+
+@layer utilities {
+    .glass {
+        @apply bg-white/60 dark:bg-zinc-900/60 backdrop-blur-xl border border-white/40 dark:border-zinc-700/40;
+        box-shadow: var(--shadow-glass);
+    }
+
+    .glass-card {
+        @apply bg-white/70 dark:bg-zinc-900/80 backdrop-blur-lg border border-white/50 dark:border-zinc-800/50 rounded-2xl transition-all duration-300;
+        box-shadow: var(--shadow-glass);
+    }
+
+    .glass-card:hover {
+        @apply bg-white/80 dark:bg-zinc-900 -translate-y-1;
+        box-shadow: var(--shadow-glass-hover);
+    }
+
+    .text-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-eco-600 to-teal-600;
+    }
+}

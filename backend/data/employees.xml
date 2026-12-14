@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:data xmlns:ns2="http://ecowaste.manager/schema">
+    <employee>
+        <id>2093c5c1-cd17-4167-8dbb-302692c70236</id>
+        <name>Leila Mansour</name>
+        <role>Employee</role>
+        <status>AVAILABLE</status>
+        <municipality>Tunis</municipality>
+    </employee>
+    <employee>
+        <id>eb2da379-0aa4-40fc-b678-4cad6daed705</id>
+        <name>Fatma Zahra</name>
+        <role>Employee</role>
+        <status>AVAILABLE</status>
+        <municipality>Tunis</municipality>
+    </employee>
+    <employee>
+        <id>4527bd51-9a56-40c8-bb37-e042c9658e3e</id>
+        <name>Mohamed Salah</name>
+        <role>Employee</role>
+        <status>AVAILABLE</status>
+        <municipality>Tunis</municipality>
+    </employee>
+    <employee>
+        <id>fdd1bd94-38be-46c4-a886-f435d8d8d0ec</id>
+        <name>Hannibal Mejbri</name>
+        <role>Employee</role>
+        <status>AVAILABLE</status>
+        <municipality>Tunis</municipality>
+    </employee>
+    <employee>
+        <id>99544f57-43cf-4066-b32e-6d13e129bc1f</id>
+        <name>Ali Maaloul</name>
+        <role>Employee</role>
+        <status>AVAILABLE</status>
+        <municipality>Tunis</municipality>
+    </employee>
+    <employee>
+        <id>bf91a161-c3cd-41f2-a3a9-e79e83de4b50</id>
+        <name>Ons Jabeur</name>
+        <role>Employee</role>
+        <status>AVAILABLE</status>
+        <municipality>Tunis</municipality>
+    </employee>
+    <employee>
+        <id>b37ced0c-6173-4d6b-aef3-134279beca18</id>
+        <name>Youssef Msakni</name>
+        <role>Employee</role>
+        <status>AVAILABLE</status>
+        <municipality>Tunis</municipality>
+    </employee>
+    <employee>
+        <id>ba5f2ffd-fa46-493a-8f7e-1ed4c8a16e14</id>
+        <name>Karim Benzema</name>
+        <role>Employee</role>
+        <status>AVAILABLE</status>
+        <municipality>Tunis</municipality>
+    </employee>
+    <employee>
+        <id>12c054eb-5582-40ea-b820-01e4ec9e6b40</id>
+        <name>Ahmed Ben Ali</name>
+        <role>Employee</role>
+        <status>AVAILABLE</status>
+        <municipality>Tunis</municipality>
+    </employee>
+    <employee>
+        <id>aaf74680-4085-443a-8d42-c883a5a82ae4</id>
+        <name>Sami Tounsi</name>
+        <role>Employee</role>
+        <status>AVAILABLE</status>
+        <municipality>Tunis</municipality>
+    </employee>
+</ns2:data>

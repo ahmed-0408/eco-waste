@@ -1,0 +1,30 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+target/
+
+# Logs
+*.log
+
+# Env / secrets (see frontend/.env.example)
+.env
+.env.*
+!.env.example
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# Old duplicate copy of the project
+projet_xml-version_3/
+
+# Personal notes, AI prompts, course material
+LOGIN_CREDENTIALS.md
+GITHUB_PUSH_INSTRUCTIONS.md
+prompt_gemini3.md
+P-IINFO-MCSIA-*.pdf
